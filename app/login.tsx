@@ -3,14 +3,17 @@ import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
 import { LogIn } from "lucide-react-native";
 import { Colors } from "../src/theme/colors";
+import { useAuth } from "../src/hooks/useAuth";
 
 export default function LoginScreen() {
   const router = useRouter();
+  const { mockLogin } = useAuth();
 
   const handleGoogleLogin = async () => {
     // Aquí iría la configuración de expo-auth-session / google
     // El usuario indicó que se encarga de las configs, dejo la estructura.
     console.log("Login with Google initiated");
+    mockLogin();
     // Simulamos login exitoso
     router.replace("/");
   };

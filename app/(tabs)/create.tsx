@@ -13,8 +13,10 @@ import { useRouter } from "expo-router";
 import { Save } from "lucide-react-native";
 import client from "../../src/api/client";
 import { Colors } from "../../src/theme/colors";
+import { useAuth } from "../../src/hooks/useAuth";
 
 export default function CreateMatchScreen() {
+  const { user } = useAuth();
   const [form, setForm] = useState({
     name: "",
     description: "",
@@ -41,7 +43,7 @@ export default function CreateMatchScreen() {
         occupiedCap: parseInt(form.occupiedCap),
         latitude: parseFloat(form.latitude),
         longitude: parseFloat(form.longitude),
-        organizerId: "currentUID", // Mocked user ID
+        organizerId: user.id,
       });
       Alert.alert("Éxito", "Partido creado correctamente");
       router.replace("/");

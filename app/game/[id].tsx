@@ -13,8 +13,10 @@ import { useLocalSearchParams } from "expo-router";
 import { Users, MapPin, Info, Send } from "lucide-react-native";
 import client from "../../src/api/client";
 import { Colors } from "../../src/theme/colors";
+import { useAuth } from "../../src/hooks/useAuth";
 
 export default function GameDetailScreen() {
+  const { user } = useAuth();
   const { id } = useLocalSearchParams();
   const [match, setMatch] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -41,8 +43,8 @@ export default function GameDetailScreen() {
     setAssisting(true);
     try {
       await client.post(`/matches/${id}/attend`, {
-        userId: "currentUID",
-        userName: "Usuario Actual", // Mocked user name
+        userId: user.id,
+        userName: user.name,
         aclaraciones,
       });
       Alert.alert("¡Listo!", "Te has anotado al partido");
